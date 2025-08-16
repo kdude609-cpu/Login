@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --card-w: 360px;
+      --radius: 12px;
+      --border: #e0e0e0;
+      --text: #202124;
+      --muted: #5f6368;
+      --link: #1a73e8;
+      --error: #d93025;
+      --bg: #f6f8fc;
+      --input-bg: #fff;
+      --focus: #1a73e8;
+      --shadow: 0 2px 6px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Roboto", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: var(--card-w);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 32px 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      user-select: none;
+      justify-content: center;
+    }
+    .gdot {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: conic-gradient(#ea4335 0 25%, #fbbc05 25% 50%, #34a853 50% 75%, #4285f4 75% 100%);
+      display: inline-block;
+    }
+    .title {
+      text-align: center;
+      font-size: 22px;
+      margin: 4px 0;
+      font-weight: 500;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    form { display: grid; gap: 14px; }
+    label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .input {
+      position: relative;
+    }
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 14px 44px 14px 14px;
+      font-size: 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--input-bg);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus {
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(26,115,232,.15);
+    }
+    .toggle {
+      position: absolute;
+      right: 8px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      border: none; background: transparent;
+      color: var(--link);
+      cursor: pointer;
+      padding: 6px 8px;
+    }
+    .error {
+      color: var(--error);
+      font-size: 12px;
+      min-height: 16px;
+    }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px;
+    }
+    .remember {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .actions {
+      display: flex; justify-content: flex-end; gap: 12px; margin-top: 4px;
+    }
+    .btn {
+      --btn-bg: #1a73e8;
+      --btn-fg: #fff;
+      border: none;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 1px 1px rgba(0,0,0,.1);
+    }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-text { background: transparent; color: var(--link); }
+    .divider {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      gap: 12px; color: var(--muted); font-size: 13px; margin: 6px 0;
+    }
+    .divider::before, .divider::after {
+      content: ""; height: 1px; background: var(--border);
+      display: block;
+    }
+    .oauth {
+      width: 100%;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 20px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px; color: var(--muted);
+      margin-top: 16px;
+    }
+    .lang {
+      display: flex; gap: 8px; justify-content: center; margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 420px) {
+      .card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="signinTitle">
+    <div class="brand" aria-hidden="true">
+      <span class="gdot" title="Demo logo"></span>
+    </div>
+    <h1 id="signinTitle" class="title">Sign in</h1>
+    <p class="subtitle">Use your email to continue</p>
+
+    <form id="form" novalidate>
+      <div class="input">
+        <label for="email">Email</label><br />
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="username" required
+               aria-describedby="emailHelp emailError" placeholder="you@example.com" />
+      </div>
+      <div id="emailHelp" class="subtitle" style="text-align:left;margin:4px 0 0">
+        You can use a non-Google email here for demo.
+      </div>
+      <div id="emailError" class="error" role="alert" aria-live="polite"></div>
+
+      <div class="input">
+        <label for="password">Password</label><br />
+        <input id="password" name="password" type="password" autocomplete="current-password" required
+               minlength="6" placeholder="Your password" />
+        <button type="button" class="toggle" id="togglePw" aria-controls="password" aria-pressed="false">
+          Show
+        </button>
+      </div>
+      <div id="pwError" class="error" role="alert" aria-live="polite"></div>
+
+      <div class="row">
+        <label class="remember">
+          <input type="checkbox" id="remember" /> Stay signed in
+        </label>
+        <a href="#" onclick="alert('Demo link');return false;">Forgot email?</a>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-text" type="button" onclick="alert('Create account (demo)')">Create account</button>
+        <button class="btn" id="nextBtn" type="submit">Next</button>
+      </div>
+
+      <div class="divider" aria-hidden="true">or</div>
+
+      <button class="oauth" type="button" onclick="alert('Use Google OAuth in production (demo)')">
+        <span class="gdot" style="width:18px;height:18px;"></span>
+        <span>Continue with Google</span>
+      </button>
+    </form>
+
+    <div class="lang" aria-label="Language">
+      <a href="#" onclick="alert('Demo language switch');return false;">English (US)</a>
+      <a href="#" onclick="alert('Demo language switch');return false;">Français</a>
+      <a href="#" onclick="alert('Demo language switch');return false;">Español</a>
+    </div>
+
+    <p class="footer">
+      HammyGooglemail UI Don't Trust 😂.
+    </p>
+  </main>
+
+  <script>
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const emailError = document.getElementById('emailError');
+    const pwError = document.getElementById('pwError');
+    const togglePw = document.getElementById('togglePw');
+    const form = document.getElementById('form');
+
+    togglePw.addEventListener('click', () => {
+      const isHidden = password.type === 'password';
+      password.type = isHidden ? 'text' : 'password';
+      togglePw.textContent = isHidden ? 'Hide' : 'Show';
+      togglePw.setAttribute('aria-pressed', String(isHidden));
+      password.focus();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+
+      // Basic email validation
+      if (!email.value.trim()) {
+        emailError.textContent = 'Enter your email.';
+        ok = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        emailError.textContent = 'Enter a valid email address.';
+        ok = false;
+      } else {
+        emailError.textContent = '';
+      }
+
+      if (!password.value.trim()) {
+        pwError.textContent = 'Enter your password.';
+        ok = false;
+      } else if (password.value.length < 6) {
+        pwError.textContent = 'Use 6 characters or more.';
+        ok = false;
+      } else {
+        pwError.textContent = '';
+      }
+
+      if (ok) {
+        // Demo only — replace with your own auth logic
+        const data = {
+          email: email.value.trim(),
+          remember: document.getElementById('remember').checked
+        };
+        alert('Submitted (demo):\\n' + JSON.stringify(data, null, 2));
+      }
+    });
+  </script>
+</body>
+</html>
